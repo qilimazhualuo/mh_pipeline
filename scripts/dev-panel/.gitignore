@@ -1,0 +1,7 @@
+# Rust 构建产物
+/target/*
+
+# 放行 release 目录本身，再只跟踪 exe
+!/target/release/
+/target/release/*
+!/target/release/dev-panel.exe

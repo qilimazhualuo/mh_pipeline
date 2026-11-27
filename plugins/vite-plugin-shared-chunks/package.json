@@ -1,0 +1,19 @@
+{
+    "name": "vite-plugin-shared-chunks",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "main": "./src/index.js",
+    "module": "./src/index.js",
+    "types": "./src/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./src/index.d.ts",
+            "import": "./src/index.js",
+            "default": "./src/index.js"
+        }
+    },
+    "peerDependencies": {
+        "vite": "^5.0.0 || ^6.0.0"
+    }
+}

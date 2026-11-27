@@ -1,0 +1,13 @@
+{
+  "name": "main",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "煤航管网主应用（框架壳 + 主题 + 微前端宿主）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  }
+}

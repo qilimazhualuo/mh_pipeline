@@ -1,0 +1,12 @@
+/* 嵌入主应用 sheet 内：透出宿主 --sheet-bg，高度随内容撑开（由宿主滚动） */
+html.wujie-app,
+html.wujie-app body,
+html.wujie-app #app {
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+html.wujie-app body {
+  overflow: hidden;
+}

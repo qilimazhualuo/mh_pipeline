@@ -1,0 +1,9 @@
+{
+    "name": "dev-panel",
+    "version": "0.0.1",
+    "private": true,
+    "description": "Ratatui 开发面板（假 JS 壳，优先跑已编译二进制）",
+    "scripts": {
+        "start": "node ./start.mjs"
+    }
+}

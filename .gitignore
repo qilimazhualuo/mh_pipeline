@@ -1,0 +1,16 @@
+node_modules
+dist
+.yarn
+apps/*/stats.html
+.DS_Store
+*.local
+.dev-selection.json
+.build-selection.json
+# .env
+!.env.example
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+mh_pipeline

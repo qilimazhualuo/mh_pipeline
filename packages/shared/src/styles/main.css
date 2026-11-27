@@ -1,0 +1,339 @@
+@layer tailwind-base, primevue, tailwind-utilities;
+
+@layer tailwind-base {
+  @tailwind base;
+}
+
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
+
+:root {
+  --shell-bg: #ffffff;
+  --sheet-bg: #e7eef6;
+  --rail: 76px;
+  --corner: 32px;
+  --app-bg: #e7eef6;
+  --app-font: "Source Sans 3", system-ui, sans-serif;
+  --e-50: 243 252 249;
+  --e-100: 198 238 225;
+  --e-200: 152 225 201;
+  --e-300: 107 212 177;
+  --e-400: 61 198 153;
+  --e-500: 16 185 129;
+  --e-600: 14 157 110;
+  --e-700: 11 130 90;
+  --e-800: 9 102 71;
+  --e-900: 6 74 52;
+  --e-950: 4 46 32;
+  --card-bg: #ffffff;
+  --card-border: #e6edf5;
+  --sidebar-bg: #ffffff;
+  --topbar-bg: #ffffff;
+  --text-strong: #1e293b;
+  --text-body: #334155;
+  --text-muted: #7b8798;
+  --divider: #e6edf5;
+}
+
+.dark {
+  --shell-bg: #121a28;
+  --sheet-bg: #0b1220;
+  --app-bg: #0b1220;
+  --card-bg: #111a28;
+  --card-border: #1d2839;
+  --sidebar-bg: #121a28;
+  --topbar-bg: #121a28;
+  --text-strong: #e9eef6;
+  --text-body: #c3cddd;
+  --text-muted: #8492a6;
+  --divider: #1d2839;
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--shell-bg);
+    color: var(--text-body);
+    font-family: var(--app-font);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--text-strong);
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .shell-header {
+    position: relative;
+    z-index: 20;
+  }
+
+  .sheet-frame {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .layout-sheet {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--sheet-bg);
+    border-top-left-radius: var(--corner);
+  }
+
+  .rail-btn.is-on {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .dark .rail-btn.is-on {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  .layout-primary .rail-btn.is-on {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  /* 圆角缺口透出的是页面底色，主色布局下要和顶栏、侧栏同一色。 */
+  .layout-primary {
+    --shell-bg: rgb(var(--e-700));
+  }
+
+  .layout-primary .shell-header,
+  .layout-primary .layout-rail,
+  .layout-primary .layout-static {
+    background: rgb(var(--e-700));
+    color: #fff;
+    --text-strong: #fff;
+    --text-body: rgba(255, 255, 255, 0.88);
+    --text-muted: rgba(255, 255, 255, 0.68);
+    --sidebar-bg: rgb(var(--e-700));
+    --card-border: transparent;
+  }
+
+  /* 抽屉挂在顶栏里，主色布局不能把面板文字一起刷白。 */
+  .ink-reset {
+    --text-strong: #1e293b;
+    --text-body: #334155;
+    --text-muted: #7b8798;
+    --card-border: #e6edf5;
+    --divider: #e6edf5;
+    color: #334155;
+  }
+
+  .dark .ink-reset {
+    --text-strong: #e9eef6;
+    --text-body: #c3cddd;
+    --text-muted: #8492a6;
+    --card-border: #1d2839;
+    --divider: #1d2839;
+    color: #c3cddd;
+  }
+
+  .app-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .icon-hit {
+    color: var(--text-body);
+  }
+
+  .icon-hit:hover {
+    background: color-mix(in srgb, var(--text-strong) 6%, transparent);
+  }
+
+  .sheet-field {
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    padding: 0 12px;
+    color: var(--text-body);
+  }
+
+  .sheet-field select {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding-right: 1.25rem;
+    color: var(--text-strong);
+    font-size: 15px;
+    outline: none;
+  }
+
+  .app-card-pad {
+    @apply app-card p-5;
+  }
+
+  .card-title {
+    @apply text-[16px] font-semibold tracking-[-0.01em];
+    color: var(--text-strong);
+  }
+
+  .card-sub {
+    @apply text-xs;
+    color: var(--text-muted);
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  .hairline {
+    border-color: var(--divider);
+  }
+
+  .rise {
+    @apply text-emerald-600 bg-emerald-50;
+  }
+
+  .fall {
+    @apply text-rose-600 bg-rose-50;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-semibold;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-emerald-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-600 disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] border px-4 py-2 text-sm font-medium transition-colors;
+    border-color: var(--card-border);
+    color: var(--text-body);
+    background: var(--card-bg);
+  }
+
+  .btn-ghost:hover {
+    background: color-mix(in srgb, var(--app-bg) 70%, white);
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium;
+    color: var(--text-muted);
+  }
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d5dce6;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #b9c3d1;
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: #2a3547;
+}
+
+/* PrimeVue fine-tuning */
+.p-button {
+  font-weight: 600;
+}
+.p-datatable .p-datatable-tbody > tr > td {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+.p-datatable .p-datatable-thead > tr > th {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.p-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+}
+.p-menu,
+.p-tieredmenu,
+.p-overlaypanel {
+  border-radius: 12px;
+}
+
+/* Theme color follows the settings panel, including utilities Tailwind already emitted as fixed greens. */
+.text-emerald-400 { color: rgb(var(--e-400) / var(--tw-text-opacity, 1)); }
+.text-emerald-500 { color: rgb(var(--e-500) / var(--tw-text-opacity, 1)); }
+.text-emerald-600 { color: rgb(var(--e-600) / var(--tw-text-opacity, 1)); }
+.text-emerald-700 { color: rgb(var(--e-700) / var(--tw-text-opacity, 1)); }
+.text-emerald-800 { color: rgb(var(--e-800) / var(--tw-text-opacity, 1)); }
+.bg-emerald-50 { background-color: rgb(var(--e-50) / var(--tw-bg-opacity, 1)); }
+.bg-emerald-100 { background-color: rgb(var(--e-100) / var(--tw-bg-opacity, 1)); }
+.bg-emerald-500 { background-color: rgb(var(--e-500) / var(--tw-bg-opacity, 1)); }
+.bg-emerald-600 { background-color: rgb(var(--e-600) / var(--tw-bg-opacity, 1)); }
+.bg-emerald-950 { background-color: rgb(var(--e-950) / var(--tw-bg-opacity, 1)); }
+.border-emerald-400 { border-color: rgb(var(--e-400) / var(--tw-border-opacity, 1)); }
+.border-emerald-500 { border-color: rgb(var(--e-500) / var(--tw-border-opacity, 1)); }
+.ring-emerald-500 { --tw-ring-color: rgb(var(--e-500) / var(--tw-ring-opacity, 1)); }
+.accent-emerald-500 { accent-color: rgb(var(--e-500)); }
+.bg-emerald-50\/40 { background-color: rgb(var(--e-50) / 0.4); }
+.hover\:text-emerald-600:hover { color: rgb(var(--e-600) / var(--tw-text-opacity, 1)); }
+.hover\:bg-emerald-500:hover { background-color: rgb(var(--e-500) / var(--tw-bg-opacity, 1)); }
+.hover\:bg-emerald-600:hover { background-color: rgb(var(--e-600) / var(--tw-bg-opacity, 1)); }
+.group:hover .group-hover\:text-emerald-600 { color: rgb(var(--e-600) / var(--tw-text-opacity, 1)); }
+.dark .dark\:bg-emerald-950 { background-color: rgb(var(--e-950) / var(--tw-bg-opacity, 1)); }
+.dark .dark\:text-emerald-200 { color: rgb(var(--e-200) / var(--tw-text-opacity, 1)); }
+
+/* 主色侧栏是深底，浅色悬停会把白字盖住。 */
+.layout-primary .layout-static .menu-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Route transition */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.fade-leave-to {
+  opacity: 0;
+}
