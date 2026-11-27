@@ -14,3 +14,6 @@ apps/*/stats.html
 !.vscode/settings.json
 
 mh_pipeline
+# rust build artifacts
+scripts/**/target/
+
