@@ -1,9 +1,14 @@
 {
     "name": "dev-panel",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "private": true,
-    "description": "Ratatui 开发面板（假 JS 壳，优先跑已编译二进制）",
+    "type": "module",
+    "description": "pi-tui 开发面板：扫描并托管 apps / server workspace，日志可拖选/快捷键复制",
     "scripts": {
-        "start": "node ./start.mjs"
+        "start": "node src/cli.mjs",
+        "dev": "node src/cli.mjs"
+    },
+    "engines": {
+        "node": ">=20"
     }
 }
