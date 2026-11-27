@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
   accents,
   applyAccent,
@@ -17,6 +17,7 @@ import {
   type PresetId,
   type SurfaceId
 } from '../theme/appearance'
+import type { ThemeSnapshot } from '../theme/sync'
 
 const storagePrefix = 'mh'
 
@@ -117,6 +118,31 @@ export const useLayoutStore = defineStore('layout', () => {
     layoutTheme.value = id
   }
 
+  /** 供微前端 props / bus 传递的主题快照 */
+  const themeSnapshot = computed<ThemeSnapshot>(() => ({
+    dark: dark.value,
+    accent: accent.value,
+    font: font.value,
+    surface: surface.value,
+    preset: preset.value,
+    layoutTheme: layoutTheme.value
+  }))
+
+  /** 子应用收到主应用主题后强制应用到当前 document */
+  function applyThemeSnapshot(snapshot: ThemeSnapshot) {
+    dark.value = snapshot.dark
+    accent.value = snapshot.accent
+    font.value = snapshot.font
+    surface.value = snapshot.surface
+    preset.value = snapshot.preset
+    layoutTheme.value = snapshot.layoutTheme
+    applyPreset(snapshot.preset)
+    applyAccent(snapshot.accent)
+    applyFont(snapshot.font)
+    applySurface(snapshot.surface, snapshot.dark)
+    document.documentElement.classList.toggle('dark', snapshot.dark)
+  }
+
   function addTab(tab: TabItem) {
     const existing = tabs.value.find((t) => t.path === tab.path)
     if (existing) existing.title = tab.title
@@ -155,6 +181,8 @@ export const useLayoutStore = defineStore('layout', () => {
     setPreset,
     setMenuMode,
     setLayoutTheme,
+    themeSnapshot,
+    applyThemeSnapshot,
     addTab,
     closeTab,
     closeOthers,

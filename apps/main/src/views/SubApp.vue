@@ -4,6 +4,7 @@ defineOptions({ name: 'sub-app' })
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { bus, startApp } from 'wujie'
+import { THEME_CHANGE_EVENT } from 'shared/theme/sync'
 import { useLayoutStore } from '@/stores/layout'
 
 const route = useRoute()
@@ -49,12 +50,13 @@ const start = async () => {
       fiber: false,
       props: {
         initialPath: childPath.value,
-        dark: layout.dark
+        // 对齐 monoRepo themeKey：这里传完整主题快照
+        theme: { ...layout.themeSnapshot }
       }
     })
     ready.value = true
     emitRoute(childPath.value)
-    bus.$emit('theme-dark', layout.dark)
+    bus.$emit(THEME_CHANGE_EVENT, { ...layout.themeSnapshot })
   } finally {
     loading.value = false
   }
@@ -63,13 +65,6 @@ const start = async () => {
 watch(childPath, (path) => {
   if (ready.value) emitRoute(path)
 })
-
-watch(
-  () => layout.dark,
-  (dark) => {
-    bus.$emit('theme-dark', dark)
-  }
-)
 
 onMounted(() => {
   void start()

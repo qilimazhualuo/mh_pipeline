@@ -1,3 +1,5 @@
 export { MhPipelinePreset } from './theme/preset'
 export * from './theme/appearance'
+export { THEME_CHANGE_EVENT, isThemeSnapshot, type ThemeSnapshot } from './theme/sync'
 export { useLayoutStore } from './stores/layout'
+export { setupMicroEmbed } from './micro/embed'
